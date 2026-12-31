@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sandboxes — four small worlds in single HTML files</title>
-<meta name="description" content="Four single-file browser toys: an ECG monitor simulator, a Minecraft-style voxel world, a Neolithic village and a sheet-music sequencer. No build step.">
+<title>Sandboxes — five small worlds in single HTML files</title>
+<meta name="description" content="Five single-file browser toys: an ECG monitor simulator, a Minecraft-style voxel world, a Neolithic village, a sheet-music sequencer and a playable 88-key piano that reads four hard scores. No build step.">
 <link rel="canonical" href="https://brandonzjg-ctrl.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brandonzjg-ctrl.github.io/">
-<meta property="og:title" content="Sandboxes — four small worlds in single HTML files">
-<meta property="og:description" content="An ECG monitor, a voxel world, a Neolithic village and a sheet-music sequencer — each one file, each one link.">
+<meta property="og:title" content="Sandboxes — five small worlds in single HTML files">
+<meta property="og:description" content="An ECG monitor, a voxel world, a Neolithic village, a sheet-music sequencer and a playable piano — each one file, each one link.">
 <meta property="og:image" content="https://brandonzjg-ctrl.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141510'/%3E%3Cpath d='M4 17h6l2-8 4 14 3-9 2 3h7' fill='none' stroke='%233dff9e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   :root{
     --bg:#11120e; --panel:#181a14; --panel-2:#1d2018; --line:#2b2e25; --line-2:#3a3e32;
     --ink:#eef0e3; --muted:#9aa18d; --faint:#6c7361;
-    --ecg:#3dff9e; --voxel:#84c95a; --ancient:#e0a458; --music:#f4ead2;
+    --ecg:#3dff9e; --voxel:#84c95a; --ancient:#e0a458; --music:#f4ead2; --piano:#e6c36a;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -60,6 +60,8 @@
   .card.wide{grid-column:span 7}
   .card.med{grid-column:span 5}
   .card.half{grid-column:span 6}
+  .card.full{grid-column:span 12}
+  .card.full .body p{max-width:96ch}
   .card .art{display:block;text-decoration:none;height:150px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:#0c0d0a}
   .card .art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
   .card .body{padding:16px 18px 15px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -211,9 +213,9 @@
   </header>
 
   <section class="intro">
-    <p class="kicker">four small worlds</p>
+    <p class="kicker">five small worlds</p>
     <h1>Each one is a single <em>HTML file</em>.<br>Each one is a link.</h1>
-    <p>No build step, no install. Make a small <b style="color:var(--ink)">player card</b> — kept only in this browser — then launch a world: a cardiac monitor, a voxel world, a Neolithic village, a sheet-music sequencer.</p>
+    <p>No build step, no install. Make a small <b style="color:var(--ink)">player card</b> — kept only in this browser — then launch a world: a cardiac monitor, a voxel world, a Neolithic village, a sheet-music sequencer, a playable piano.</p>
   </section>
 
   <div class="launchbar" id="launchbar" aria-live="polite">
@@ -342,10 +344,87 @@
         <a class="src" href="https://github.com/brandonzjg-ctrl/music-sandbox" target="_blank" rel="noopener">source ↗</a>
       </div>
     </article>
+
+    <!-- 05 Piano -->
+    <article class="card full" style="--accent:var(--piano);--i:4" data-href="https://brandonzjg-ctrl.github.io/piano-sandbox/">
+      <a class="art" href="https://brandonzjg-ctrl.github.io/piano-sandbox/" tabindex="-1" aria-hidden="true">
+        <svg viewBox="0 0 1160 150" preserveAspectRatio="none">
+          <g stroke="#e6c36a" stroke-opacity=".2" stroke-width="1.2"><path d="M24 18H1136M24 30H1136M24 42H1136M24 54H1136M24 66H1136"/></g>
+          <g fill="#e6c36a">
+            <g class="note-bob"><ellipse cx="92" cy="54" rx="6.5" ry="4.8" transform="rotate(-18 92 54)"/><rect x="97" y="32" width="2" height="22"/></g>
+            <g class="note-bob n2"><ellipse cx="208" cy="42" rx="6.5" ry="4.8" transform="rotate(-18 208 42)"/><rect x="213" y="20" width="2" height="22"/></g>
+            <g class="note-bob n3"><ellipse cx="330" cy="50" rx="6.5" ry="4.8" transform="rotate(-18 330 50)"/><rect x="335" y="28" width="2" height="22"/></g>
+            <g class="note-bob"><ellipse cx="455" cy="36" rx="6.5" ry="4.8" transform="rotate(-18 455 36)"/><rect x="460" y="14" width="2" height="22"/></g>
+            <g class="note-bob n2"><ellipse cx="585" cy="48" rx="6.5" ry="4.8" transform="rotate(-18 585 48)"/><rect x="590" y="26" width="2" height="22"/></g>
+            <g class="note-bob n3"><ellipse cx="740" cy="42" rx="6.5" ry="4.8" transform="rotate(-18 740 42)"/><rect x="745" y="20" width="2" height="22"/></g>
+            <g class="note-bob"><ellipse cx="905" cy="52" rx="6.5" ry="4.8" transform="rotate(-18 905 52)"/><rect x="910" y="30" width="2" height="22"/></g>
+            <g class="note-bob n2"><ellipse cx="1040" cy="40" rx="6.5" ry="4.8" transform="rotate(-18 1040 40)"/><rect x="1045" y="18" width="2" height="22"/></g>
+          </g>
+          <g>
+            <rect x="0.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="40.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="80.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="120.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="160.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="200.0" y="86" width="40.0" height="64" fill="#e6c36a" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="240.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="280.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="320.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="360.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="400.0" y="86" width="40.0" height="64" fill="#e6c36a" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="440.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="480.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="520.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="560.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="600.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="640.0" y="86" width="40.0" height="64" fill="#e6c36a" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="680.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="720.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="760.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="800.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="840.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="880.0" y="86" width="40.0" height="64" fill="#e6c36a" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="920.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="960.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="1000.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="1040.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="1080.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="1120.0" y="86" width="40.0" height="64" fill="#efe9dc" stroke="#0c0d0a" stroke-width="1.2"/>
+            <rect x="29.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="69.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="149.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="189.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="229.0" y="86" width="22" height="38" rx="1.6" fill="#b8892f"/>
+            <rect x="309.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="349.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="429.0" y="86" width="22" height="38" rx="1.6" fill="#b8892f"/>
+            <rect x="469.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="509.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="589.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="629.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="709.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="749.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="789.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="869.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="909.0" y="86" width="22" height="38" rx="1.6" fill="#b8892f"/>
+            <rect x="989.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="1029.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+            <rect x="1069.0" y="86" width="22" height="38" rx="1.6" fill="#14161d"/>
+          </g>
+        </svg>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="n">05</span><span>KEYS</span><span>·</span><span>2.1 MB</span></div>
+        <h2><a class="titlelink" href="https://brandonzjg-ctrl.github.io/piano-sandbox/">Piano Sandbox <span class="arrow">↗</span></a></h2>
+        <p>An 88-key piano you can really play — click, touch or type — with a synthesized grand, a live chord reader and four famously hard scores engraved on a grand staff: the Revolutionary Étude, La Campanella, Ballade No. 1 and the Appassionata. Press Listen and the amber bar highlight, the sounding keys and the falling notes all follow along.</p>
+        <div class="tags"><span class="tag">WebAudio</span><span class="tag">88 keys</span><span class="tag">MusicXML</span><span class="tag">4 hard scores</span></div>
+        <a class="src" href="https://github.com/brandonzjg-ctrl/piano-sandbox" target="_blank" rel="noopener">source ↗</a>
+      </div>
+    </article>
   </main>
 
   <footer>
-    <p><span class="keys"><kbd>1</kbd>–<kbd>4</kbd> open a sandbox</span> · four files, zero build steps<br><span class="polnote">Playing here means you accept the <a id="footpol" role="button" tabindex="0">Valley Policies</a> — six small rules, kept short.</span></p>
+    <p><span class="keys"><kbd>1</kbd>–<kbd>5</kbd> open a sandbox</span> · five files, zero build steps<br><span class="polnote">Playing here means you accept the <a id="footpol" role="button" tabindex="0">Valley Policies</a> — six small rules, kept short.</span></p>
     <div class="linkrow">
       <span class="urlpill">brandonzjg-ctrl.github.io</span>
       <button class="copy" id="copybtn" type="button" aria-live="polite">Copy link</button>
@@ -399,7 +478,7 @@
       <li><b>Keep it PG.</b> Names and chat stay friendly for all ages. <b>Under 13?</b> Enter with a parent or guardian's Gmail address — that is their consent for you to play.</li>
       <li><b>The worlds are shared.</b> Don't wreck other players' builds, villages or rooms — and don't undo their work while they watch.</li>
     </ol>
-    <p class="tiny">These rules cover the hub page and every sandbox reached from it (ECG, Voxel, Ancient Life, Sheet Music). Breaking them can get a player card removed from a room. Last updated 31 Dec 2026.</p>
+    <p class="tiny">These rules cover the hub page and every sandbox reached from it (ECG, Voxel, Ancient Life, Sheet Music, Piano). Breaking them can get a player card removed from a room. Last updated 31 Dec 2026.</p>
     <div class="row" id="polAcceptRow"><button class="go" type="button" id="polAccept">I have read and agree — v1</button><button class="ghost" type="button" data-close>Close</button></div>
   </div>
 </div>

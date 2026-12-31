@@ -6,6 +6,7 @@ A single-page hub linking my single-file browser toys:
 - Voxel Sandbox — https://brandonzjg-ctrl.github.io/voxel-sandbox/
 - Ancient Life Sandbox — https://brandonzjg-ctrl.github.io/ancient-life-sandbox/
 - Sheet Music Sandbox — https://brandonzjg-ctrl.github.io/music-sandbox/
+- Piano Sandbox — https://brandonzjg-ctrl.github.io/piano-sandbox/
 
 Live at **https://brandonzjg-ctrl.github.io/**.
 
@@ -32,7 +33,7 @@ browser's `localStorage` (key `sandbox-hub-card-v1`, `{accounts:{...}, session}`
 
 Cards from the pre-birthdate version (verified, no `birth`) still enter; `__hub.state()` and `__hub.cards()` expose birth/age/parent.
 
-The launcher gate: clicking a card, the brand link, or keys 1–4 calls `window.launch(href)` —
+The launcher gate: clicking a card, the brand link, or keys 1–5 calls `window.launch(href)` —
 gate `'ok'` navigates; otherwise it remembers `pending` and opens the enter / policy dialog, and
 launches it as soon as entry succeeds. Keys are ignored while a dialog is open or an input is
 focused. Header pill `#acctbtn` shows `Name ✓`; launch bar chips `#chip1..#chip3` show the steps.
