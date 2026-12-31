@@ -53,10 +53,10 @@
   .card{position:relative;grid-column:span 4;display:flex;flex-direction:column;background:var(--panel);cursor:pointer;
     border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;
     transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,background .25s;
-    animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 60ms)}
+    animation:rise .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i) * 60ms)}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-  .card:hover,.card:focus-visible{border-color:var(--accent);background:var(--panel-2);transform:translateY(-3px);outline:none}
-  .card:focus-visible{box-shadow:0 0 0 1px var(--accent)}
+  .card:hover,.card:focus-visible,.card:focus-within{border-color:var(--accent);background:var(--panel-2);transform:translateY(-3px);outline:none}
+  .card:focus-visible,.card:focus-within{box-shadow:0 0 0 1px var(--accent)}
   .card.wide{grid-column:span 7}
   .card.med{grid-column:span 5}
   .card.half{grid-column:span 6}
@@ -255,10 +255,10 @@
   </main>
 
   <footer>
-    <p><span class="keys"><kbd>1</kbd>–<kbd>5</kbd> open a sandbox</span> · four files, zero build steps</p>
+    <p><span class="keys"><kbd>1</kbd>–<kbd>4</kbd> open a sandbox</span> · four files, zero build steps</p>
     <div class="linkrow">
       <span class="urlpill">brandonzjg-ctrl.github.io</span>
-      <button class="copy" id="copybtn" type="button">Copy link</button>
+      <button class="copy" id="copybtn" type="button" aria-live="polite">Copy link</button>
     </div>
   </footer>
 </div>
@@ -272,12 +272,30 @@
     if (n >= 1 && n <= cards.length) location.href = cards[n - 1].dataset.href;
   });
   const btn = document.getElementById('copybtn');
-  const url = location.origin + '/';
-  btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(url); } catch { /* fallback below */ }
-    btn.textContent = 'Copied ✓'; btn.classList.add('done');
+  /* Always share the public address, even when this copy is opened from disk or localhost */
+  const url = (document.querySelector('link[rel="canonical"]') || {}).href || 'https://brandonzjg-ctrl.github.io/';
+  const flash = (label, ok) => {
+    btn.textContent = label;
+    btn.classList.toggle('done', ok);
     clearTimeout(btn._t);
     btn._t = setTimeout(() => { btn.textContent = 'Copy link'; btn.classList.remove('done'); }, 1600);
+  };
+  const legacyCopy = (text) => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch {}
+    ta.remove();
+    return ok;
+  };
+  btn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; }
+    catch { ok = legacyCopy(url); }
+    flash(ok ? 'Copied ✓' : 'Copy failed', ok);
   });
 })();
 </script>
