@@ -14,8 +14,13 @@ Live at **https://brandonzjg-ctrl.github.io/**.
 There is **no passcode**. The hub is static (GitHub Pages), so the card lives only in this
 browser's `localStorage` (key `sandbox-hub-card-v1`, `{accounts:{...}, session}`).
 
-1. Pick a **player name** (2–16 letters, digits, space, `_`, `-`) and tick the 13+ / Valley
-   Policies box → **Enter**.
+1. Give a **player name** (2–16 letters, digits, space, `_`, `-`), your **birthdate**, and a
+   **parent/guardian's Gmail** (required when the birthdate makes you under 13; optional but
+   format-checked — must end `@gmail.com` — when 13+). Tick the Valley Policies box → **Enter**.
+   Age is computed on the birthdate (`ageFrom`), the tag next to the parent field says
+   "(required — you are N)" / "(not needed — you are N)". Birthdate and parent Gmail are stored
+   in the browser card only (`birth`, `ageAtEntry`, `parent`), shown in the signed-in panel, and
+   never sent anywhere.
 2. **Quick browser check** (`#fmver`): a 6-digit seal code is shown on an amber slip (no mail
    server); type it. 10-minute expiry, 3 wrong tries void the slip ("New code").
 3. Done. The browser is remembered (`store.session`) — on every later visit you are already in;
@@ -24,6 +29,8 @@ browser's `localStorage` (key `sandbox-hub-card-v1`, `{accounts:{...}, session}`
 4. **Valley Policies v1** (`#polmodal`, six rules): Be kind · One player, one card · Play fair ·
    One browser, one card (no passwords) · Keep it PG (13+) · The worlds are shared. Acceptance is
    stored per card (`policyV`, `policyAt`); if `POLICY_V` bumps, entry re-asks (gate `'policy'`).
+
+Cards from the pre-birthdate version (verified, no `birth`) still enter; `__hub.state()` and `__hub.cards()` expose birth/age/parent.
 
 The launcher gate: clicking a card, the brand link, or keys 1–4 calls `window.launch(href)` —
 gate `'ok'` navigates; otherwise it remembers `pending` and opens the enter / policy dialog, and

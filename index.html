@@ -130,12 +130,16 @@
   .sheet .sub{margin:0 0 14px;color:var(--muted);font-size:13px}
   .sheet .lead{margin:0 0 10px;color:var(--ink);font-size:14px}
   .sheet .tiny{margin:8px 0 0;color:var(--faint);font-size:11.5px;line-height:1.5}
+  .sheet .agehint{margin:-4px 0 10px;color:var(--faint);font-size:11.5px;line-height:1.45}
+  .sheet label .opt{color:var(--faint);font-weight:400}
+  .sheet label.need .opt{color:var(--ancient)}
+  .sheet input[type=date]{color-scheme:dark}
   .tabs{display:flex;gap:6px;margin:2px 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
   .tab{appearance:none;cursor:pointer;font:inherit;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted);
     background:transparent;border:1px solid transparent;border-radius:999px;padding:6px 12px}
   .tab.on{color:var(--ink);border-color:var(--line-2);background:var(--panel-2)}
   .sheet form label{display:block;margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted)}
-  .sheet form input[type=text],.sheet form input[type=password],.sheet form input[type=email],.sheet form input:not([type]){
+  .sheet form input[type=text],.sheet form input[type=password],.sheet form input[type=email],.sheet form input[type=date],.sheet form input:not([type]){
     display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;color:var(--ink);background:#12140f;border:1px solid var(--line-2);
     border-radius:9px;padding:9px 11px;outline:none;letter-spacing:normal}
   .sheet form input:focus{border-color:var(--ecg)}
@@ -166,7 +170,11 @@
     .sheet{padding:16px 16px 14px}
     .sheet h2{font-size:21px}
     .sheet .sub{margin-bottom:9px}
-    .sheet form label{margin-bottom:7px}
+    .sheet form label{margin-bottom:5px}
+    .sheet .agehint{display:none}
+    .sheet form input[type=text],.sheet form input[type=email],.sheet form input[type=date],.sheet form input:not([type]){padding:7px 9px}
+    .sheet label.chk{margin:7px 0 4px}
+    .sheet .err{margin:2px 0 6px}
     .slip{font-size:24px;padding:6px 10px}
     .sheet .tiny{font-size:10.5px;line-height:1.4}
     ol.pol{gap:6px;font-size:12.5px}
@@ -354,7 +362,10 @@
     <p class="sub" id="authsub">One time, no password: pick a player name and pass a quick browser check. This browser remembers you from then on.</p>
     <form id="fup" novalidate>
       <label>Player name<input id="upName" autocomplete="nickname" maxlength="16" placeholder="2–16 letters, digits, _ or -"></label>
-      <label class="chk"><input type="checkbox" id="upAgree"><span>I am 13 or older and I agree to the <a href="#" id="upPolLink">Valley Policies</a> (v1).</span></label>
+      <label>Birthdate<input id="upBirth" type="date" min="1900-01-01" autocomplete="bday"></label>
+      <p class="agehint" id="upAgeHint">Your birthdate stays in this browser. Under 13? A parent or guardian's Gmail is needed too.</p>
+      <label id="upParentRow"><span id="upParentLabel">Parent's Gmail</span> <span class="opt" id="upParentNote">(needed if you are under 13)</span><input id="upParent" type="email" inputmode="email" autocomplete="off" maxlength="80" placeholder="parent@gmail.com"></label>
+      <label class="chk"><input type="checkbox" id="upAgree"><span>I agree to the <a href="#" id="upPolLink">Valley Policies</a> (v1) — and if I am under 13, my parent or guardian agrees for me.</span></label>
       <p class="err" id="upErr" role="alert"></p>
       <button class="go" type="submit">Enter</button>
     </form>
@@ -384,8 +395,8 @@
       <li><b>Be kind.</b> No harassment, hate, threats or spam — in shared rooms, in chat, or in a player name.</li>
       <li><b>One player, one card.</b> Don't impersonate anyone or make a card in someone else's name.</li>
       <li><b>Play fair.</b> No bots, scripts or exploits in the shared worlds. Found a bug? Tell us instead of using it.</li>
-      <li><b>One browser, one card.</b> There are no passwords here — the hub remembers you on this device. Clear site data and the card is gone; you just enter a name again.</li>
-      <li><b>Keep it PG.</b> Names and chat stay friendly for all ages. Player cards are for ages 13 and up.</li>
+      <li><b>One browser, one card.</b> There are no passwords here — the hub remembers you on this device. Your name, birthdate and (if you are under 13) a parent's Gmail stay in this browser only, are never sent anywhere, and clearing site data forgets the card.</li>
+      <li><b>Keep it PG.</b> Names and chat stay friendly for all ages. <b>Under 13?</b> Enter with a parent or guardian's Gmail address — that is their consent for you to play.</li>
       <li><b>The worlds are shared.</b> Don't wreck other players' builds, villages or rooms — and don't undo their work while they watch.</li>
     </ol>
     <p class="tiny">These rules cover the hub page and every sandbox reached from it (ECG, Voxel, Ancient Life, Sheet Music). Breaking them can get a player card removed from a room. Last updated 31 Dec 2026.</p>
@@ -454,6 +465,16 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: the card lasts for this visit */ } }
   const keyOf = (n) => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ');
   const newCode = () => String(Math.floor(100000 + Math.random() * 900000));
+  const GMAIL = /^[A-Za-z0-9][A-Za-z0-9._%+-]*@gmail\.com$/i;
+  function ageFrom(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); if (!m) return null;
+    const y = +m[1], mo = +m[2], d = +m[3], b = new Date(y, mo - 1, d);
+    if (b.getFullYear() !== y || b.getMonth() !== mo - 1 || b.getDate() !== d) return null;
+    const now = new Date(); let age = now.getFullYear() - y;
+    const dm = now.getMonth() + 1 - mo;
+    if (dm < 0 || (dm === 0 && now.getDate() < d)) age--;
+    return (age < 0 || age > 120) ? null : age;
+  }
 
   /* ---------- gate ---------- */
   function gate() {
@@ -501,6 +522,11 @@
   }
 
   /* ---------- enter (one time) ---------- */
+  $('upBirth').addEventListener('input', () => {
+    const a = ageFrom($('upBirth').value);
+    $('upParentRow').classList.toggle('need', a !== null && a < 13);
+    $('upParentNote').textContent = a === null ? '(needed if you are under 13)' : a < 13 ? '(required — you are ' + a + ')' : '(not needed — you are ' + a + ')';
+  });
   $('fup').addEventListener('submit', (ev) => {
     ev.preventDefault();
     const nm = $('upName').value.trim(), err = $('upErr');
@@ -514,7 +540,14 @@
     }
     if (existing && !existing.verified) { startVerify(existing); return; }
     if (!$('upAgree').checked) { err.textContent = 'Tick the box to accept the Valley Policies first.'; return; }
-    const acct = { name: nm, verified: false, policyV: POLICY_V, policyAt: Date.now(), created: Date.now() };
+    const birth = $('upBirth').value, age = ageFrom(birth);
+    if (age === null) { err.textContent = 'Add your birthdate to continue.'; return; }
+    const parent = $('upParent').value.trim();
+    if (age < 13) {
+      if (!parent) { err.textContent = 'Under 13: add a parent or guardian\'s Gmail address so they can consent.'; return; }
+      if (!GMAIL.test(parent)) { err.textContent = 'A parent\'s Gmail address must end in @gmail.com — check it and try again.'; return; }
+    } else if (parent && !GMAIL.test(parent)) { err.textContent = 'A parent\'s Gmail address must end in @gmail.com (leave it blank if you are 13 or older).'; return; }
+    const acct = { name: nm, verified: false, policyV: POLICY_V, policyAt: Date.now(), created: Date.now(), birth, ageAtEntry: age, parent: parent || null };
     store.accounts[k] = acct; save();
     startVerify(acct);
   });
@@ -560,6 +593,8 @@
   /* ---------- session (remembered in this browser) ---------- */
   function finishSignIn(acct) {
     current = acct; store.session = keyOf(acct.name); save(); render();
+    $('upName').value = ''; $('upBirth').value = ''; $('upParent').value = ''; $('upAgree').checked = false;
+    $('upParentRow').classList.remove('need'); $('upParentNote').textContent = '(needed if you are under 13)';
     if (gate() === 'ok') {
       if (pending) { const u = pending; pending = null; renderSignedIn(); setView('signedin'); openModal($('authmodal')); navigate(u); }
       else { setView('signedin'); openAuth(); }
@@ -571,6 +606,8 @@
     $('siWho').innerHTML = '<b>' + esc(current.name) + '</b> — this browser is checked ✓';
     $('siFacts').innerHTML =
       '<li>first entered: <b>' + new Date(current.created).toLocaleDateString() + '</b></li>' +
+      '<li>birthdate: <b>' + (current.birth ? esc(current.birth) + ' (age ' + current.ageAtEntry + ')' : 'not on file') + '</b></li>' +
+      (current.parent ? '<li>parent\'s Gmail: <b>' + esc(current.parent) + '</b></li>' : '') +
       '<li>browser check: <b>passed</b></li>' +
       '<li>Valley Policies: <b>' + (current.policyV === POLICY_V ? 'accepted v' + POLICY_V + ' (' + when + ')' : 'needs re-accepting') + '</b></li>';
     $('siLaunch').hidden = !(pending && gate() === 'ok');
@@ -635,7 +672,8 @@
 
   window.__hub = {
     gate, launch,
-    state: () => ({ signedIn: !!(current && current.verified), name: current ? current.name : null, verified: !!(current && current.verified), policy: current ? current.policyV : null, gate: gate(), pending, accounts: Object.keys(store.accounts), verifyCode: vcode || null, verifyTries: vTries }),
+    state: () => ({ signedIn: !!(current && current.verified), name: current ? current.name : null, verified: !!(current && current.verified), policy: current ? current.policyV : null, gate: gate(), pending, accounts: Object.keys(store.accounts), verifyCode: vcode || null, verifyTries: vTries, birth: current ? current.birth || null : null, age: current ? current.ageAtEntry == null ? null : current.ageAtEntry : null, parent: current ? current.parent || null : null }),
+    cards: () => Object.values(store.accounts).map((a) => ({ name: a.name, verified: !!a.verified, birth: a.birth || null, age: a.ageAtEntry == null ? null : a.ageAtEntry, parent: a.parent || null })),
     navigate: (f) => { navigate = f; },
     openAuth, openPolicy,
     reset: () => { localStorage.removeItem(KEY); store = load(); current = null; pending = null; verifyAcct = null; vcode = ''; closeAll(); setView('enter'); render(); },
