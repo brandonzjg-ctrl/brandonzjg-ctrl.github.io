@@ -27,7 +27,7 @@ browser's `localStorage` (key `sandbox-hub-card-v1`, `{accounts:{...}, session}`
    no prompt, no code. Signing out keeps the checked card, so re-entering the same name skips the
    code.
 4. **Valley Policies v1** (`#polmodal`, six rules): Be kind · One player, one card · Play fair ·
-   One browser, one card (no passwords) · Keep it PG (13+) · The worlds are shared. Acceptance is
+   One browser, one card (no passwords) · Keep it PG (under 13 enters with a parent's Gmail) · The worlds are shared. Acceptance is
    stored per card (`policyV`, `policyAt`); if `POLICY_V` bumps, entry re-asks (gate `'policy'`).
 
 Cards from the pre-birthdate version (verified, no `birth`) still enter; `__hub.state()` and `__hub.cards()` expose birth/age/parent.
