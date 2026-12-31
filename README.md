@@ -9,26 +9,26 @@ A single-page hub linking my single-file browser toys:
 
 Live at **https://brandonzjg-ctrl.github.io/**.
 
-## Player card (login, verification, policies)
+## Entering (one time, no password)
 
-The hub is static (GitHub Pages), so accounts live only in this browser's `localStorage`
-(key `sandbox-hub-card-v1`) — there is no server and no real security boundary.
+There is **no passcode**. The hub is static (GitHub Pages), so the card lives only in this
+browser's `localStorage` (key `sandbox-hub-card-v1`, `{accounts:{...}, session}`).
 
-- **Sign in / Create account** (`#authmodal`): player name (2–16: letters, digits, space, `_`, `-`)
-  + passcode (≥ 6 chars, stored as SHA-256 with a random salt via `crypto.subtle`, FNV fallback).
-  Creating a card requires: 13+, accepting the **Valley Policies v1** checkbox.
-- **Verification** (`#fmver`): a 6-digit seal code is shown on a slip in the modal (no mail server);
-  10-minute expiry, 3 wrong tries void the slip ("New code"). Unverified accounts are routed back
-  to verification on sign-in. 5 wrong passcodes lock sign-in for 30 s.
-- **Valley Policies v1** (`#polmodal`, six rules): Be kind · One player, one card · Play fair ·
-  Keep your passcode private · Keep it PG (13+) · The worlds are shared. Accepting is recorded per
-  account (`policyV`, `policyAt`); if `POLICY_V` bumps, sign-in re-asks (gate = 'policy').
-- **Launcher gate**: clicking a card (`.titlelink`/`.art` overlay), the brand link, or pressing
-  keys 1–4 calls `window.launch(href)`: gate `'ok'` → navigate; else remember `pending` and open
-  the sign-in or policy modal; after success the pending href launches. Keys are ignored while a
-  modal is open or an input is focused. Header pill `#acctbtn` shows `Name ✓` when signed in;
-  the launch bar (`#chip1..#chip3`) shows the three steps. `window.__hub` exposes
-  `gate()/launch()/state()/navigate(f)/reset()/setPolicy()/openAuth()/openPolicy()` for tests
-  (`navigate` is injectable so tests never leave the page).
-- CSS: `.modal/.sheet` dialogs (close ✕ / backdrop / Esc), `.slip` amber seal code, compact
-  `@media (max-height:640px)` so the verify + policy dialogs fit an 800×479 window without scrolling.
+1. Pick a **player name** (2–16 letters, digits, space, `_`, `-`) and tick the 13+ / Valley
+   Policies box → **Enter**.
+2. **Quick browser check** (`#fmver`): a 6-digit seal code is shown on an amber slip (no mail
+   server); type it. 10-minute expiry, 3 wrong tries void the slip ("New code").
+3. Done. The browser is remembered (`store.session`) — on every later visit you are already in;
+   no prompt, no code. Signing out keeps the checked card, so re-entering the same name skips the
+   code.
+4. **Valley Policies v1** (`#polmodal`, six rules): Be kind · One player, one card · Play fair ·
+   One browser, one card (no passwords) · Keep it PG (13+) · The worlds are shared. Acceptance is
+   stored per card (`policyV`, `policyAt`); if `POLICY_V` bumps, entry re-asks (gate `'policy'`).
+
+The launcher gate: clicking a card, the brand link, or keys 1–4 calls `window.launch(href)` —
+gate `'ok'` navigates; otherwise it remembers `pending` and opens the enter / policy dialog, and
+launches it as soon as entry succeeds. Keys are ignored while a dialog is open or an input is
+focused. Header pill `#acctbtn` shows `Name ✓`; launch bar chips `#chip1..#chip3` show the steps.
+`window.__hub` exposes `gate() launch() state() navigate(f) reset() setPolicy() openAuth()
+openPolicy()` (`navigate` is injectable so tests never leave the page). Dialogs close on ✕,
+backdrop or Esc; `@media (max-height:640px)` keeps them unclipped at 800×479.

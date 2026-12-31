@@ -198,7 +198,7 @@
         <a href="#" id="navpol">policies</a>
         <a href="https://github.com/brandonzjg-ctrl" target="_blank" rel="noopener">github ↗</a>
       </nav>
-      <button id="acctbtn" class="acct" type="button" aria-haspopup="dialog" aria-controls="authmodal"><span class="dot"></span><span id="acctlabel">Sign in</span></button>
+      <button id="acctbtn" class="acct" type="button" aria-haspopup="dialog" aria-controls="authmodal"><span class="dot"></span><span id="acctlabel">Enter</span></button>
     </div>
   </header>
 
@@ -212,7 +212,7 @@
     <span class="chip" id="chip1"><b>1</b> player card</span>
     <span class="chip" id="chip2"><b>2</b> seal code</span>
     <span class="chip" id="chip3"><b>3</b> policies v1</span>
-    <span class="hint" id="launchhint">Sign in or create a player card to launch a world.</span>
+    <span class="hint" id="launchhint">Enter a player name once — this browser remembers you.</span>
   </div>
 
   <main class="gallery">
@@ -350,25 +350,13 @@
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="authtitle">
     <button class="x" type="button" data-close aria-label="Close">✕</button>
     <p class="mk">PLAYER CARD</p>
-    <h2 id="authtitle">Sign in to launch</h2>
-    <p class="sub" id="authsub">Your player card lives in this browser only — no server, no email.</p>
-    <div class="tabs" id="authtabs" role="tablist">
-      <button type="button" class="tab on" data-tab="in" role="tab" aria-selected="true">Sign in</button>
-      <button type="button" class="tab" data-tab="up" role="tab" aria-selected="false">Create account</button>
-    </div>
-    <form id="fmin" novalidate>
-      <label>Player name<input id="inName" autocomplete="username" maxlength="16" placeholder="e.g. Willow"></label>
-      <label>Passcode<input id="inPass" type="password" autocomplete="current-password" maxlength="64" placeholder="your passcode"></label>
-      <p class="err" id="inErr" role="alert"></p>
-      <button class="go" type="submit">Sign in</button>
-    </form>
-    <form id="fup" novalidate hidden>
-      <label>Player name<input id="upName" autocomplete="username" maxlength="16" placeholder="2–16 letters, digits, _ or -"></label>
-      <label>Passcode<input id="upPass" type="password" autocomplete="new-password" maxlength="64" placeholder="at least 6 characters"></label>
-      <label>Repeat passcode<input id="upPass2" type="password" autocomplete="new-password" maxlength="64"></label>
+    <h2 id="authtitle">Enter the sandboxes</h2>
+    <p class="sub" id="authsub">One time, no password: pick a player name and pass a quick browser check. This browser remembers you from then on.</p>
+    <form id="fup" novalidate>
+      <label>Player name<input id="upName" autocomplete="nickname" maxlength="16" placeholder="2–16 letters, digits, _ or -"></label>
       <label class="chk"><input type="checkbox" id="upAgree"><span>I am 13 or older and I agree to the <a href="#" id="upPolLink">Valley Policies</a> (v1).</span></label>
       <p class="err" id="upErr" role="alert"></p>
-      <button class="go" type="submit">Create player card</button>
+      <button class="go" type="submit">Enter</button>
     </form>
     <form id="fmver" novalidate hidden>
       <p class="lead">A sealed slip slides under the door with a <b>6-digit seal code</b>:</p>
@@ -396,7 +384,7 @@
       <li><b>Be kind.</b> No harassment, hate, threats or spam — in shared rooms, in chat, or in a player name.</li>
       <li><b>One player, one card.</b> Don't impersonate anyone or make a card in someone else's name.</li>
       <li><b>Play fair.</b> No bots, scripts or exploits in the shared worlds. Found a bug? Tell us instead of using it.</li>
-      <li><b>Keep your passcode private.</b> Nobody running the sandboxes will ever ask for it. Your card lives only in this browser — clear site data and it is gone for good.</li>
+      <li><b>One browser, one card.</b> There are no passwords here — the hub remembers you on this device. Clear site data and the card is gone; you just enter a name again.</li>
       <li><b>Keep it PG.</b> Names and chat stay friendly for all ages. Player cards are for ages 13 and up.</li>
       <li><b>The worlds are shared.</b> Don't wreck other players' builds, villages or rooms — and don't undo their work while they watch.</li>
     </ol>
@@ -446,41 +434,25 @@
 </script>
 
 <script>
-/* Player card (login + verification) and the Valley Policies gate the four launches.
-   Everything is local to this browser: GitHub Pages is static, so there is no server to hold accounts. */
+/* One-time entry: pick a player name, pass a quick browser check (6-digit seal code) and accept the
+   Valley Policies. This browser remembers you after that — no passwords anywhere.
+   GitHub Pages is static, so the card lives in localStorage: there is no server to hold accounts. */
 (() => {
   const KEY = 'sandbox-hub-card-v1', POLICY_V = 1, TRIES = 3;
   const $ = (id) => document.getElementById(id);
   const cards = [...document.querySelectorAll('.card')];
   let store = load();
-  let current = null;          // the signed-in account object (lives inside store.accounts)
-  let pending = null;          // href waiting for sign-in / policy acceptance
+  let current = null;          // the signed-in card (an object inside store.accounts)
+  let pending = null;          // href waiting for entry / policy acceptance
   let verifyAcct = null, vcode = '', vExp = 0, vTries = 0;
-  let failCount = 0, failUntil = 0;
   let navigate = (u) => { location.href = u; };
 
   function load() {
     try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); d.accounts = d.accounts || {}; d.session = d.session || null; return d; }
     catch (e) { return { accounts: {}, session: null }; }
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: card lasts for this visit */ } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: the card lasts for this visit */ } }
   const keyOf = (n) => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ');
-  const hex = (arr) => [...arr].map((b) => b.toString(16).padStart(2, '0')).join('');
-  function rndHex(n) {
-    const a = new Uint8Array(n);
-    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
-    else for (let i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256);
-    return hex(a);
-  }
-  async function hashPw(pw, salt) {
-    const text = 'sbh1:' + salt + ':' + pw;
-    if (window.crypto && crypto.subtle) {
-      try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return 's' + hex(new Uint8Array(b)); } catch (e) { /* fall through */ }
-    }
-    let h = 2166136261;
-    for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return 'f' + (h >>> 0).toString(16);
-  }
   const newCode = () => String(Math.floor(100000 + Math.random() * 900000));
 
   /* ---------- gate ---------- */
@@ -499,7 +471,7 @@
     const g = gate();
     if (g === 'ok') { navigate(href); return true; }
     pending = href;
-    if (g === 'policy') openPolicy(); else openAuth('Sign in to launch ' + cardName(href));
+    if (g === 'policy') openPolicy(); else openAuth('Enter to launch ' + cardName(href));
     return false;
   }
   window.launch = launch;
@@ -513,74 +485,50 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
 
   function setView(view) {
-    $('fmin').hidden = view !== 'in';
-    $('fup').hidden = view !== 'up';
+    $('fup').hidden = view !== 'enter';
     $('fmver').hidden = view !== 'verify';
     $('signedin').hidden = view !== 'signedin';
-    $('authtabs').hidden = view === 'verify' || view === 'signedin';
-    document.querySelectorAll('.tab').forEach((t) => { const on = t.dataset.tab === view; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    $('inErr').textContent = ''; $('upErr').textContent = ''; $('verErr').textContent = '';
+    $('upErr').textContent = ''; $('verErr').textContent = '';
   }
   function openAuth(title) {
-    $('authtitle').textContent = title || (current ? 'Your player card' : 'Sign in to launch');
-    $('authsub').textContent = pending ? 'Sign in or create a player card — then ' + cardName(pending) + ' opens.' : 'Your player card lives in this browser only — no server, no email.';
-    if (current && current.verified) { renderSignedIn(); setView('signedin'); }
+    $('authtitle').textContent = title || (current ? 'You are in' : 'Enter the sandboxes');
+    if (current && current.verified) { $('authsub').textContent = 'This browser remembers you — no password, no code again.'; renderSignedIn(); setView('signedin'); }
     else if (verifyAcct && !verifyAcct.verified) { setView('verify'); showVerCode(); }
-    else { setView('in'); }
+    else { $('authsub').textContent = 'One time, no password: pick a player name and pass a quick browser check. This browser remembers you from then on.'; setView('enter'); }
     openModal($('authmodal'));
-    const f = (current && current.verified) ? null : (verifyAcct && !verifyAcct.verified ? $('verCode') : (($('fup').hidden ? $('inName') : $('upName'))));
+    const f = (current && current.verified) ? null : (verifyAcct && !verifyAcct.verified ? $('verCode') : $('upName'));
     if (f) setTimeout(() => f.focus(), 30);
   }
-  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
-    setView(t.dataset.tab);
-  }));
 
-  /* ---------- sign in ---------- */
-  $('fmin').addEventListener('submit', async (ev) => {
+  /* ---------- enter (one time) ---------- */
+  $('fup').addEventListener('submit', (ev) => {
     ev.preventDefault();
-    const nm = $('inName').value.trim(), pw = $('inPass').value, err = $('inErr');
-    if (failUntil > Date.now()) { err.textContent = 'Too many tries — wait ' + Math.ceil((failUntil - Date.now()) / 1000) + ' s.'; return; }
-    if (!nm || !pw) { err.textContent = 'Enter your player name and passcode.'; return; }
-    const acct = store.accounts[keyOf(nm)];
-    const bad = () => { failCount++; if (failCount >= 5) { failUntil = Date.now() + 30000; failCount = 0; err.textContent = 'Too many tries — wait 30 s.'; } else err.textContent = 'Wrong name or passcode.'; };
-    if (!acct) { bad(); return; }
-    if ((await hashPw(pw, acct.salt)) !== acct.hash) { bad(); return; }
-    failCount = 0; err.textContent = ''; $('inPass').value = '';
-    if (!acct.verified) { startVerify(acct); return; }
-    if (acct.policyV !== POLICY_V) { finishSignIn(acct); render(); openPolicy(); return; }
-    finishSignIn(acct);
-  });
-
-  /* ---------- create account ---------- */
-  $('fup').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const nm = $('upName').value.trim(), pw = $('upPass').value, pw2 = $('upPass2').value, err = $('upErr');
+    const nm = $('upName').value.trim(), err = $('upErr');
     const NAME_RE = /^[A-Za-z0-9][A-Za-z0-9 _-]{1,15}$/;
     if (!NAME_RE.test(nm)) { err.textContent = 'Player name: 2–16 letters, digits, spaces, _ or - (start with a letter or digit).'; return; }
     const k = keyOf(nm);
-    if (store.accounts[k]) { err.textContent = 'That name already has a card on this device — sign in instead.'; setView('in'); $('inName').value = nm; $('inPass').focus(); return; }
-    if (pw.length < 6) { err.textContent = 'Passcode: at least 6 characters.'; return; }
-    if (pw !== pw2) { err.textContent = 'The two passcodes do not match.'; return; }
+    const existing = store.accounts[k];
+    if (existing && existing.verified) {           // a card already lives in this browser — straight in
+      if (existing.policyV !== POLICY_V) { finishSignIn(existing); openPolicy(); return; }
+      finishSignIn(existing); return;
+    }
+    if (existing && !existing.verified) { startVerify(existing); return; }
     if (!$('upAgree').checked) { err.textContent = 'Tick the box to accept the Valley Policies first.'; return; }
-    const salt = rndHex(12);
-    const acct = { name: nm, salt, hash: await hashPw(pw, salt), verified: false, policyV: POLICY_V, policyAt: Date.now(), created: Date.now() };
+    const acct = { name: nm, verified: false, policyV: POLICY_V, policyAt: Date.now(), created: Date.now() };
     store.accounts[k] = acct; save();
-    $('upPass').value = ''; $('upPass2').value = ''; err.textContent = '';
     startVerify(acct);
   });
 
-  /* ---------- verification (seal code) ---------- */
+  /* ---------- the browser check (seal code) ---------- */
   function showVerCode() {
     $('verSlip').textContent = vcode || '······';
     $('verName').textContent = verifyAcct ? verifyAcct.name : 'your card';
     $('verCode').value = '';
-    $('authtitle').textContent = 'Verify ' + (verifyAcct ? verifyAcct.name : 'your card');
-    $('authsub').textContent = 'Step 2 of 2 — type the seal code from the slip to finish your player card.';
+    $('authtitle').textContent = 'Quick browser check — ' + (verifyAcct ? verifyAcct.name : '');
+    $('authsub').textContent = 'Type the 6-digit seal code from the slip. You only do this once — this browser remembers you.';
   }
   function startVerify(acct) {
     verifyAcct = acct; vcode = newCode(); vExp = Date.now() + 10 * 60000; vTries = 0;
-    $('authtitle').textContent = 'Verify ' + acct.name;
-    $('authsub').textContent = 'Step 2 of 2 — type the seal code from the slip to finish your player card.';
     setView('verify'); showVerCode(); openModal($('authmodal'));
     setTimeout(() => $('verCode').focus(), 30);
   }
@@ -591,7 +539,7 @@
   });
   $('fmver').addEventListener('submit', (ev) => {
     ev.preventDefault();
-    if (!verifyAcct) { setView('in'); return; }
+    if (!verifyAcct) { setView('enter'); return; }
     const err = $('verErr'), val = $('verCode').value.trim();
     if (!vcode) { err.textContent = 'That slip is void — press “New code”.'; return; }
     if (Date.now() > vExp) { vcode = ''; err.textContent = 'That code expired — press “New code”.'; return; }
@@ -604,32 +552,30 @@
     }
     verifyAcct.verified = true; save(); vcode = ''; $('verErr').textContent = '';
     const acct = verifyAcct; verifyAcct = null;
-    $('authtitle').textContent = 'Player card verified';
-    $('authsub').textContent = 'Your card is sealed. Next time, just the passcode.';
+    $('authtitle').textContent = 'You are in';
+    $('authsub').textContent = 'This browser remembers you from now on — no password, no code again.';
     finishSignIn(acct);
   });
 
-  /* ---------- session ---------- */
+  /* ---------- session (remembered in this browser) ---------- */
   function finishSignIn(acct) {
     current = acct; store.session = keyOf(acct.name); save(); render();
     if (gate() === 'ok') {
       if (pending) { const u = pending; pending = null; renderSignedIn(); setView('signedin'); openModal($('authmodal')); navigate(u); }
       else { setView('signedin'); openAuth(); }
-    } else {
-      renderSignedIn(); setView('signedin'); openModal($('authmodal'));
-    }
+    } else { renderSignedIn(); setView('signedin'); openModal($('authmodal')); }
   }
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function renderSignedIn() {
     const when = current.policyAt ? new Date(current.policyAt).toLocaleDateString() : '—';
-    $('siWho').innerHTML = '<b>' + esc(current.name) + '</b> — player card verified ✓';
+    $('siWho').innerHTML = '<b>' + esc(current.name) + '</b> — this browser is checked ✓';
     $('siFacts').innerHTML =
-      '<li>card created: <b>' + new Date(current.created).toLocaleDateString() + '</b></li>' +
-      '<li>seal code: <b>verified</b></li>' +
+      '<li>first entered: <b>' + new Date(current.created).toLocaleDateString() + '</b></li>' +
+      '<li>browser check: <b>passed</b></li>' +
       '<li>Valley Policies: <b>' + (current.policyV === POLICY_V ? 'accepted v' + POLICY_V + ' (' + when + ')' : 'needs re-accepting') + '</b></li>';
     $('siLaunch').hidden = !(pending && gate() === 'ok');
     if (pending) $('siLaunch').textContent = 'Launch ' + cardName(pending);
   }
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   $('siLaunch').addEventListener('click', () => { if (pending && gate() === 'ok') { const u = pending; pending = null; navigate(u); } });
   $('signout').addEventListener('click', () => {
     current = null; store.session = null; pending = null; save();
@@ -668,19 +614,19 @@
   function render() {
     const signed = !!(current && current.verified);
     $('acctbtn').classList.toggle('on', signed);
-    $('acctlabel').textContent = signed ? current.name + ' ✓' : 'Sign in';
+    $('acctlabel').textContent = signed ? current.name + ' ✓' : 'Enter';
     const pol = signed && current.policyV === POLICY_V;
     $('chip1').classList.toggle('ok', signed);
     $('chip2').classList.toggle('ok', signed);
     $('chip3').classList.toggle('ok', pol);
-    $('launchhint').textContent = !signed ? 'Sign in or create a player card to launch a world.'
+    $('launchhint').textContent = !signed ? 'Enter a player name once — this browser remembers you.'
       : !pol ? 'Accept the updated Valley Policies to launch.'
       : 'You are in, ' + current.name + ' — pick a world to launch.';
   }
   $('acctbtn').addEventListener('click', () => openAuth());
   addEventListener('storage', (ev) => { if (ev.key === KEY) { store = load(); if (!store.session || !store.accounts[store.session]) current = null; render(); } });
 
-  /* ---------- boot ---------- */
+  /* ---------- boot: once entered, this browser stays entered ---------- */
   if (store.session && store.accounts[store.session] && store.accounts[store.session].verified) {
     current = store.accounts[store.session];
     if (current.policyV !== POLICY_V) openPolicy();
@@ -689,10 +635,10 @@
 
   window.__hub = {
     gate, launch,
-    state: () => ({ signedIn: !!(current && current.verified), name: current ? current.name : null, verified: !!(current && current.verified), policy: current ? current.policyV : null, gate: gate(), pending, accounts: Object.keys(store.accounts), failUntil, verifyCode: vcode || null, verifyTries: vTries }),
+    state: () => ({ signedIn: !!(current && current.verified), name: current ? current.name : null, verified: !!(current && current.verified), policy: current ? current.policyV : null, gate: gate(), pending, accounts: Object.keys(store.accounts), verifyCode: vcode || null, verifyTries: vTries }),
     navigate: (f) => { navigate = f; },
     openAuth, openPolicy,
-    reset: () => { localStorage.removeItem(KEY); store = load(); current = null; pending = null; verifyAcct = null; vcode = ''; failCount = 0; failUntil = 0; closeAll(); setView('in'); render(); },
+    reset: () => { localStorage.removeItem(KEY); store = load(); current = null; pending = null; verifyAcct = null; vcode = ''; closeAll(); setView('enter'); render(); },
     setPolicy: (k, v) => { if (store.accounts[k]) { store.accounts[k].policyV = v; save(); } },
   };
 })();
