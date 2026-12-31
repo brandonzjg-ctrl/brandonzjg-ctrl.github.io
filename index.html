@@ -101,6 +101,77 @@
   footer .keys{font-family:var(--mono);font-size:11px;color:var(--faint)}
   kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--muted)}
 
+
+  /* ---- account + launcher bar ---- */
+  .topright{display:flex;align-items:center;gap:16px}
+  button.acct{display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--mono);font-size:12px;font-weight:700;
+    letter-spacing:.04em;color:var(--ink);background:var(--panel);border:1px solid var(--line-2);border-radius:999px;padding:7px 13px;min-height:34px;transition:border-color .2s,background .2s}
+  button.acct:hover{border-color:var(--ecg);background:var(--panel-2)}
+  button.acct .dot{width:8px;height:8px;border-radius:50%;background:var(--faint);display:inline-block}
+  button.acct.on .dot{background:var(--ecg);box-shadow:0 0 0 3px rgba(61,255,158,.16)}
+  .launchbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 22px;font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .launchbar .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:var(--panel)}
+  .launchbar .chip b{color:var(--muted);font-weight:700}
+  .launchbar .chip.ok{border-color:rgba(61,255,158,.45);color:var(--ink)}
+  .launchbar .chip.ok b{color:var(--ecg)}
+  .launchbar .hint{color:var(--muted)}
+
+  /* ---- modals ---- */
+  .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;
+    background:rgba(8,9,6,.72);backdrop-filter:blur(3px)}
+  .modal[hidden]{display:none}
+  .sheet{position:relative;width:min(520px,100%);max-height:calc(100vh - 36px);overflow:auto;background:var(--panel);
+    border:1px solid var(--line-2);border-radius:16px;padding:24px 24px 20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .sheet .x{position:absolute;top:12px;right:12px;appearance:none;cursor:pointer;background:transparent;border:1px solid var(--line);
+    color:var(--muted);border-radius:8px;width:30px;height:30px;font-size:13px;line-height:1}
+  .sheet .x:hover{color:var(--ink);border-color:var(--line-2)}
+  .sheet .mk{margin:0 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+  .sheet h2{font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+  .sheet .sub{margin:0 0 14px;color:var(--muted);font-size:13px}
+  .sheet .lead{margin:0 0 10px;color:var(--ink);font-size:14px}
+  .sheet .tiny{margin:8px 0 0;color:var(--faint);font-size:11.5px;line-height:1.5}
+  .tabs{display:flex;gap:6px;margin:2px 0 14px;border-bottom:1px solid var(--line);padding-bottom:10px}
+  .tab{appearance:none;cursor:pointer;font:inherit;font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--muted);
+    background:transparent;border:1px solid transparent;border-radius:999px;padding:6px 12px}
+  .tab.on{color:var(--ink);border-color:var(--line-2);background:var(--panel-2)}
+  .sheet form label{display:block;margin:0 0 10px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted)}
+  .sheet form input[type=text],.sheet form input[type=password],.sheet form input[type=email],.sheet form input:not([type]){
+    display:block;width:100%;margin-top:4px;font:inherit;font-size:15px;color:var(--ink);background:#12140f;border:1px solid var(--line-2);
+    border-radius:9px;padding:9px 11px;outline:none;letter-spacing:normal}
+  .sheet form input:focus{border-color:var(--ecg)}
+  .sheet form input::placeholder{color:var(--faint)}
+  .sheet label.chk{display:flex;align-items:flex-start;gap:8px;font-family:var(--sans);font-size:13px;color:var(--muted);letter-spacing:0;margin:12px 0 8px}
+  .sheet label.chk input{margin-top:3px;accent-color:var(--ecg)}
+  .sheet label.chk a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+  .sheet .err{margin:4px 0 8px;min-height:1.1em;color:#ff8f7a;font-size:12.5px}
+  .sheet .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .sheet button.go{appearance:none;cursor:pointer;font:inherit;font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.03em;
+    color:#10130c;background:var(--ecg);border:0;border-radius:999px;padding:10px 18px;min-height:40px;transition:transform .15s,background .2s}
+  .sheet button.go:hover{background:#7dffc2}
+  .sheet button.go:active{transform:scale(.97)}
+  .sheet button.ghost{appearance:none;cursor:pointer;font:inherit;font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--muted);
+    background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:10px 16px;min-height:40px}
+  .sheet button.ghost:hover{color:var(--ink)}
+  .slip{margin:4px 0 6px;font-family:var(--mono);font-size:30px;font-weight:700;letter-spacing:.22em;color:#10130c;background:var(--ancient);
+    border-radius:10px;padding:10px 14px;text-align:center;user-select:all}
+  .facts{margin:8px 0 12px;padding:0;list-style:none;font-family:var(--mono);font-size:12px;color:var(--muted);display:grid;gap:6px}
+  .facts li b{color:var(--ink);font-weight:700}
+  ol.pol{margin:8px 0 6px;padding-left:20px;display:grid;gap:9px;font-size:13.5px;color:var(--muted);line-height:1.5}
+  ol.pol b{color:var(--ink)}
+  footer .polnote{color:var(--faint);font-size:12px}
+  footer .polnote a{color:var(--muted);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  @media (max-width:600px){ .topright{gap:10px} .launchbar{font-size:10.5px} }
+
+  @media (max-height:640px){
+    .sheet{padding:16px 16px 14px}
+    .sheet h2{font-size:21px}
+    .sheet .sub{margin-bottom:9px}
+    .sheet form label{margin-bottom:7px}
+    .slip{font-size:24px;padding:6px 10px}
+    .sheet .tiny{font-size:10.5px;line-height:1.4}
+    ol.pol{gap:6px;font-size:12.5px}
+    .launchbar{margin-bottom:16px}
+  }
   @media (max-width:900px){
     .card.wide,.card.med,.card.half{grid-column:span 12}
     .card{grid-column:span 6}
@@ -122,16 +193,27 @@
 <div class="wrap">
   <header class="top">
     <div class="mark"><i></i>SANDBOXES</div>
-    <nav>
-      <a href="https://github.com/brandonzjg-ctrl" target="_blank" rel="noopener">github ↗</a>
-    </nav>
+    <div class="topright">
+      <nav>
+        <a href="#" id="navpol">policies</a>
+        <a href="https://github.com/brandonzjg-ctrl" target="_blank" rel="noopener">github ↗</a>
+      </nav>
+      <button id="acctbtn" class="acct" type="button" aria-haspopup="dialog" aria-controls="authmodal"><span class="dot"></span><span id="acctlabel">Sign in</span></button>
+    </div>
   </header>
 
   <section class="intro">
     <p class="kicker">four small worlds</p>
     <h1>Each one is a single <em>HTML file</em>.<br>Each one is a link.</h1>
-    <p>No build step, no install, no account. Open one and it runs — a cardiac monitor, a voxel world, a Neolithic village, a sheet-music sequencer.</p>
+    <p>No build step, no install. Make a small <b style="color:var(--ink)">player card</b> — kept only in this browser — then launch a world: a cardiac monitor, a voxel world, a Neolithic village, a sheet-music sequencer.</p>
   </section>
+
+  <div class="launchbar" id="launchbar" aria-live="polite">
+    <span class="chip" id="chip1"><b>1</b> player card</span>
+    <span class="chip" id="chip2"><b>2</b> seal code</span>
+    <span class="chip" id="chip3"><b>3</b> policies v1</span>
+    <span class="hint" id="launchhint">Sign in or create a player card to launch a world.</span>
+  </div>
 
   <main class="gallery">
     <!-- 01 ECG -->
@@ -255,7 +337,7 @@
   </main>
 
   <footer>
-    <p><span class="keys"><kbd>1</kbd>–<kbd>4</kbd> open a sandbox</span> · four files, zero build steps</p>
+    <p><span class="keys"><kbd>1</kbd>–<kbd>4</kbd> open a sandbox</span> · four files, zero build steps<br><span class="polnote">Playing here means you accept the <a id="footpol" role="button" tabindex="0">Valley Policies</a> — six small rules, kept short.</span></p>
     <div class="linkrow">
       <span class="urlpill">brandonzjg-ctrl.github.io</span>
       <button class="copy" id="copybtn" type="button" aria-live="polite">Copy link</button>
@@ -263,13 +345,76 @@
   </footer>
 </div>
 
+<!-- player card: sign in / create account / seal-code verification -->
+<div class="modal" id="authmodal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="authtitle">
+    <button class="x" type="button" data-close aria-label="Close">✕</button>
+    <p class="mk">PLAYER CARD</p>
+    <h2 id="authtitle">Sign in to launch</h2>
+    <p class="sub" id="authsub">Your player card lives in this browser only — no server, no email.</p>
+    <div class="tabs" id="authtabs" role="tablist">
+      <button type="button" class="tab on" data-tab="in" role="tab" aria-selected="true">Sign in</button>
+      <button type="button" class="tab" data-tab="up" role="tab" aria-selected="false">Create account</button>
+    </div>
+    <form id="fmin" novalidate>
+      <label>Player name<input id="inName" autocomplete="username" maxlength="16" placeholder="e.g. Willow"></label>
+      <label>Passcode<input id="inPass" type="password" autocomplete="current-password" maxlength="64" placeholder="your passcode"></label>
+      <p class="err" id="inErr" role="alert"></p>
+      <button class="go" type="submit">Sign in</button>
+    </form>
+    <form id="fup" novalidate hidden>
+      <label>Player name<input id="upName" autocomplete="username" maxlength="16" placeholder="2–16 letters, digits, _ or -"></label>
+      <label>Passcode<input id="upPass" type="password" autocomplete="new-password" maxlength="64" placeholder="at least 6 characters"></label>
+      <label>Repeat passcode<input id="upPass2" type="password" autocomplete="new-password" maxlength="64"></label>
+      <label class="chk"><input type="checkbox" id="upAgree"><span>I am 13 or older and I agree to the <a href="#" id="upPolLink">Valley Policies</a> (v1).</span></label>
+      <p class="err" id="upErr" role="alert"></p>
+      <button class="go" type="submit">Create player card</button>
+    </form>
+    <form id="fmver" novalidate hidden>
+      <p class="lead">A sealed slip slides under the door with a <b>6-digit seal code</b>:</p>
+      <div class="slip" id="verSlip">······</div>
+      <p class="tiny">This hub has no mail server, so the code is shown right here. Type it to verify <b id="verName">your card</b>. It expires in 10 minutes; three wrong tries and you ask for a new one.</p>
+      <label style="margin-top:10px">Seal code<input id="verCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digits"></label>
+      <p class="err" id="verErr" role="alert"></p>
+      <div class="row"><button class="go" type="submit">Verify</button><button class="ghost" type="button" id="verNew">New code</button></div>
+    </form>
+    <div id="signedin" hidden>
+      <p class="lead" id="siWho"></p>
+      <ul class="facts" id="siFacts"></ul>
+      <div class="row"><button class="go" type="button" id="siLaunch" hidden>Launch</button><button class="ghost" type="button" id="signout">Sign out</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- valley policies -->
+<div class="modal" id="polmodal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="poltitle">
+    <button class="x" type="button" data-close aria-label="Close">✕</button>
+    <p class="mk">VALLEY POLICIES · v1</p>
+    <h2 id="poltitle">Six small rules for the sandboxes</h2>
+    <ol class="pol">
+      <li><b>Be kind.</b> No harassment, hate, threats or spam — in shared rooms, in chat, or in a player name.</li>
+      <li><b>One player, one card.</b> Don't impersonate anyone or make a card in someone else's name.</li>
+      <li><b>Play fair.</b> No bots, scripts or exploits in the shared worlds. Found a bug? Tell us instead of using it.</li>
+      <li><b>Keep your passcode private.</b> Nobody running the sandboxes will ever ask for it. Your card lives only in this browser — clear site data and it is gone for good.</li>
+      <li><b>Keep it PG.</b> Names and chat stay friendly for all ages. Player cards are for ages 13 and up.</li>
+      <li><b>The worlds are shared.</b> Don't wreck other players' builds, villages or rooms — and don't undo their work while they watch.</li>
+    </ol>
+    <p class="tiny">These rules cover the hub page and every sandbox reached from it (ECG, Voxel, Ancient Life, Sheet Music). Breaking them can get a player card removed from a room. Last updated 31 Dec 2026.</p>
+    <div class="row" id="polAcceptRow"><button class="go" type="button" id="polAccept">I have read and agree — v1</button><button class="ghost" type="button" data-close>Close</button></div>
+  </div>
+</div>
+
 <script>
 (() => {
   const cards = [...document.querySelectorAll('.card')];
   addEventListener('keydown', (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (!document.getElementById('authmodal').hidden || !document.getElementById('polmodal').hidden) return;
     const n = +e.key;
-    if (n >= 1 && n <= cards.length) location.href = cards[n - 1].dataset.href;
+    if (n >= 1 && n <= cards.length) { e.preventDefault(); launch(cards[n - 1].dataset.href); }
   });
   const btn = document.getElementById('copybtn');
   /* Always share the public address, even when this copy is opened from disk or localhost */
@@ -297,6 +442,259 @@
     catch { ok = legacyCopy(url); }
     flash(ok ? 'Copied ✓' : 'Copy failed', ok);
   });
+})();
+</script>
+
+<script>
+/* Player card (login + verification) and the Valley Policies gate the four launches.
+   Everything is local to this browser: GitHub Pages is static, so there is no server to hold accounts. */
+(() => {
+  const KEY = 'sandbox-hub-card-v1', POLICY_V = 1, TRIES = 3;
+  const $ = (id) => document.getElementById(id);
+  const cards = [...document.querySelectorAll('.card')];
+  let store = load();
+  let current = null;          // the signed-in account object (lives inside store.accounts)
+  let pending = null;          // href waiting for sign-in / policy acceptance
+  let verifyAcct = null, vcode = '', vExp = 0, vTries = 0;
+  let failCount = 0, failUntil = 0;
+  let navigate = (u) => { location.href = u; };
+
+  function load() {
+    try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); d.accounts = d.accounts || {}; d.session = d.session || null; return d; }
+    catch (e) { return { accounts: {}, session: null }; }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) { /* private mode: card lasts for this visit */ } }
+  const keyOf = (n) => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  const hex = (arr) => [...arr].map((b) => b.toString(16).padStart(2, '0')).join('');
+  function rndHex(n) {
+    const a = new Uint8Array(n);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+    else for (let i = 0; i < n; i++) a[i] = Math.floor(Math.random() * 256);
+    return hex(a);
+  }
+  async function hashPw(pw, salt) {
+    const text = 'sbh1:' + salt + ':' + pw;
+    if (window.crypto && crypto.subtle) {
+      try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)); return 's' + hex(new Uint8Array(b)); } catch (e) { /* fall through */ }
+    }
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return 'f' + (h >>> 0).toString(16);
+  }
+  const newCode = () => String(Math.floor(100000 + Math.random() * 900000));
+
+  /* ---------- gate ---------- */
+  function gate() {
+    if (!current || !current.verified) return 'auth';
+    if (current.policyV !== POLICY_V) return 'policy';
+    return 'ok';
+  }
+  function cardName(href) {
+    const c = cards.find((x) => x.dataset.href === href);
+    const t = c && c.querySelector('.titlelink');
+    return t ? t.textContent.replace('↗', '').trim() : 'a sandbox';
+  }
+  function launch(href) {
+    if (!href) return false;
+    const g = gate();
+    if (g === 'ok') { navigate(href); return true; }
+    pending = href;
+    if (g === 'policy') openPolicy(); else openAuth('Sign in to launch ' + cardName(href));
+    return false;
+  }
+  window.launch = launch;
+
+  /* ---------- modals ---------- */
+  function openModal(m) { m.hidden = false; document.body.style.overflow = 'hidden'; }
+  function closeModal(m) { m.hidden = true; if ($('authmodal').hidden && $('polmodal').hidden) document.body.style.overflow = ''; }
+  function closeAll() { closeModal($('authmodal')); closeModal($('polmodal')); }
+  document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.closest('.modal'))));
+  document.querySelectorAll('.modal').forEach((m) => m.addEventListener('mousedown', (e) => { if (e.target === m) closeModal(m); }));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+
+  function setView(view) {
+    $('fmin').hidden = view !== 'in';
+    $('fup').hidden = view !== 'up';
+    $('fmver').hidden = view !== 'verify';
+    $('signedin').hidden = view !== 'signedin';
+    $('authtabs').hidden = view === 'verify' || view === 'signedin';
+    document.querySelectorAll('.tab').forEach((t) => { const on = t.dataset.tab === view; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
+    $('inErr').textContent = ''; $('upErr').textContent = ''; $('verErr').textContent = '';
+  }
+  function openAuth(title) {
+    $('authtitle').textContent = title || (current ? 'Your player card' : 'Sign in to launch');
+    $('authsub').textContent = pending ? 'Sign in or create a player card — then ' + cardName(pending) + ' opens.' : 'Your player card lives in this browser only — no server, no email.';
+    if (current && current.verified) { renderSignedIn(); setView('signedin'); }
+    else if (verifyAcct && !verifyAcct.verified) { setView('verify'); showVerCode(); }
+    else { setView('in'); }
+    openModal($('authmodal'));
+    const f = (current && current.verified) ? null : (verifyAcct && !verifyAcct.verified ? $('verCode') : (($('fup').hidden ? $('inName') : $('upName'))));
+    if (f) setTimeout(() => f.focus(), 30);
+  }
+  document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => {
+    setView(t.dataset.tab);
+  }));
+
+  /* ---------- sign in ---------- */
+  $('fmin').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const nm = $('inName').value.trim(), pw = $('inPass').value, err = $('inErr');
+    if (failUntil > Date.now()) { err.textContent = 'Too many tries — wait ' + Math.ceil((failUntil - Date.now()) / 1000) + ' s.'; return; }
+    if (!nm || !pw) { err.textContent = 'Enter your player name and passcode.'; return; }
+    const acct = store.accounts[keyOf(nm)];
+    const bad = () => { failCount++; if (failCount >= 5) { failUntil = Date.now() + 30000; failCount = 0; err.textContent = 'Too many tries — wait 30 s.'; } else err.textContent = 'Wrong name or passcode.'; };
+    if (!acct) { bad(); return; }
+    if ((await hashPw(pw, acct.salt)) !== acct.hash) { bad(); return; }
+    failCount = 0; err.textContent = ''; $('inPass').value = '';
+    if (!acct.verified) { startVerify(acct); return; }
+    if (acct.policyV !== POLICY_V) { finishSignIn(acct); render(); openPolicy(); return; }
+    finishSignIn(acct);
+  });
+
+  /* ---------- create account ---------- */
+  $('fup').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const nm = $('upName').value.trim(), pw = $('upPass').value, pw2 = $('upPass2').value, err = $('upErr');
+    const NAME_RE = /^[A-Za-z0-9][A-Za-z0-9 _-]{1,15}$/;
+    if (!NAME_RE.test(nm)) { err.textContent = 'Player name: 2–16 letters, digits, spaces, _ or - (start with a letter or digit).'; return; }
+    const k = keyOf(nm);
+    if (store.accounts[k]) { err.textContent = 'That name already has a card on this device — sign in instead.'; setView('in'); $('inName').value = nm; $('inPass').focus(); return; }
+    if (pw.length < 6) { err.textContent = 'Passcode: at least 6 characters.'; return; }
+    if (pw !== pw2) { err.textContent = 'The two passcodes do not match.'; return; }
+    if (!$('upAgree').checked) { err.textContent = 'Tick the box to accept the Valley Policies first.'; return; }
+    const salt = rndHex(12);
+    const acct = { name: nm, salt, hash: await hashPw(pw, salt), verified: false, policyV: POLICY_V, policyAt: Date.now(), created: Date.now() };
+    store.accounts[k] = acct; save();
+    $('upPass').value = ''; $('upPass2').value = ''; err.textContent = '';
+    startVerify(acct);
+  });
+
+  /* ---------- verification (seal code) ---------- */
+  function showVerCode() {
+    $('verSlip').textContent = vcode || '······';
+    $('verName').textContent = verifyAcct ? verifyAcct.name : 'your card';
+    $('verCode').value = '';
+    $('authtitle').textContent = 'Verify ' + (verifyAcct ? verifyAcct.name : 'your card');
+    $('authsub').textContent = 'Step 2 of 2 — type the seal code from the slip to finish your player card.';
+  }
+  function startVerify(acct) {
+    verifyAcct = acct; vcode = newCode(); vExp = Date.now() + 10 * 60000; vTries = 0;
+    $('authtitle').textContent = 'Verify ' + acct.name;
+    $('authsub').textContent = 'Step 2 of 2 — type the seal code from the slip to finish your player card.';
+    setView('verify'); showVerCode(); openModal($('authmodal'));
+    setTimeout(() => $('verCode').focus(), 30);
+  }
+  $('verNew').addEventListener('click', () => {
+    if (!verifyAcct) return;
+    vcode = newCode(); vExp = Date.now() + 10 * 60000; vTries = 0;
+    $('verErr').textContent = ''; showVerCode(); $('verCode').focus();
+  });
+  $('fmver').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (!verifyAcct) { setView('in'); return; }
+    const err = $('verErr'), val = $('verCode').value.trim();
+    if (!vcode) { err.textContent = 'That slip is void — press “New code”.'; return; }
+    if (Date.now() > vExp) { vcode = ''; err.textContent = 'That code expired — press “New code”.'; return; }
+    if (!/^\d{6}$/.test(val)) { err.textContent = 'The seal code is six digits.'; return; }
+    if (val !== vcode) {
+      vTries++;
+      if (vTries >= TRIES) { vcode = ''; err.textContent = 'Three wrong tries — press “New code” for a fresh slip.'; }
+      else err.textContent = 'Wrong code — ' + (TRIES - vTries) + ' ' + (TRIES - vTries === 1 ? 'try' : 'tries') + ' left.';
+      return;
+    }
+    verifyAcct.verified = true; save(); vcode = ''; $('verErr').textContent = '';
+    const acct = verifyAcct; verifyAcct = null;
+    $('authtitle').textContent = 'Player card verified';
+    $('authsub').textContent = 'Your card is sealed. Next time, just the passcode.';
+    finishSignIn(acct);
+  });
+
+  /* ---------- session ---------- */
+  function finishSignIn(acct) {
+    current = acct; store.session = keyOf(acct.name); save(); render();
+    if (gate() === 'ok') {
+      if (pending) { const u = pending; pending = null; renderSignedIn(); setView('signedin'); openModal($('authmodal')); navigate(u); }
+      else { setView('signedin'); openAuth(); }
+    } else {
+      renderSignedIn(); setView('signedin'); openModal($('authmodal'));
+    }
+  }
+  function renderSignedIn() {
+    const when = current.policyAt ? new Date(current.policyAt).toLocaleDateString() : '—';
+    $('siWho').innerHTML = '<b>' + esc(current.name) + '</b> — player card verified ✓';
+    $('siFacts').innerHTML =
+      '<li>card created: <b>' + new Date(current.created).toLocaleDateString() + '</b></li>' +
+      '<li>seal code: <b>verified</b></li>' +
+      '<li>Valley Policies: <b>' + (current.policyV === POLICY_V ? 'accepted v' + POLICY_V + ' (' + when + ')' : 'needs re-accepting') + '</b></li>';
+    $('siLaunch').hidden = !(pending && gate() === 'ok');
+    if (pending) $('siLaunch').textContent = 'Launch ' + cardName(pending);
+  }
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('siLaunch').addEventListener('click', () => { if (pending && gate() === 'ok') { const u = pending; pending = null; navigate(u); } });
+  $('signout').addEventListener('click', () => {
+    current = null; store.session = null; pending = null; save();
+    closeModal($('authmodal')); render();
+  });
+
+  /* ---------- the gate on the cards ---------- */
+  document.addEventListener('click', (ev) => {
+    const a = ev.target && ev.target.closest ? ev.target.closest('a.titlelink, a.art') : null;
+    if (!a) return;
+    const card = a.closest('.card'); if (!card) return;
+    ev.preventDefault();
+    launch(card.dataset.href);
+  }, true);
+
+  /* ---------- policies ---------- */
+  function openPolicy() {
+    const needAccept = !!(current && current.policyV !== POLICY_V);
+    $('polAccept').hidden = !needAccept;
+    $('polAccept').textContent = 'I have read and agree — v' + POLICY_V;
+    openModal($('polmodal')); setTimeout(() => $('polAccept').focus(), 30);
+  }
+  $('polAccept').addEventListener('click', () => {
+    if (current) { current.policyV = POLICY_V; current.policyAt = Date.now(); save(); }
+    closeModal($('polmodal')); render();
+    if (pending && gate() === 'ok') { const u = pending; pending = null; renderSignedIn(); navigate(u); }
+    else openAuth();
+  });
+  ['navpol', 'footpol', 'upPolLink'].forEach((id) => {
+    const el = $(id); if (!el) return;
+    el.addEventListener('click', (ev) => { ev.preventDefault(); openPolicy(); });
+    if (id === 'footpol') el.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openPolicy(); } });
+  });
+
+  /* ---------- render ---------- */
+  function render() {
+    const signed = !!(current && current.verified);
+    $('acctbtn').classList.toggle('on', signed);
+    $('acctlabel').textContent = signed ? current.name + ' ✓' : 'Sign in';
+    const pol = signed && current.policyV === POLICY_V;
+    $('chip1').classList.toggle('ok', signed);
+    $('chip2').classList.toggle('ok', signed);
+    $('chip3').classList.toggle('ok', pol);
+    $('launchhint').textContent = !signed ? 'Sign in or create a player card to launch a world.'
+      : !pol ? 'Accept the updated Valley Policies to launch.'
+      : 'You are in, ' + current.name + ' — pick a world to launch.';
+  }
+  $('acctbtn').addEventListener('click', () => openAuth());
+  addEventListener('storage', (ev) => { if (ev.key === KEY) { store = load(); if (!store.session || !store.accounts[store.session]) current = null; render(); } });
+
+  /* ---------- boot ---------- */
+  if (store.session && store.accounts[store.session] && store.accounts[store.session].verified) {
+    current = store.accounts[store.session];
+    if (current.policyV !== POLICY_V) openPolicy();
+  } else if (store.session) { store.session = null; save(); }
+  render();
+
+  window.__hub = {
+    gate, launch,
+    state: () => ({ signedIn: !!(current && current.verified), name: current ? current.name : null, verified: !!(current && current.verified), policy: current ? current.policyV : null, gate: gate(), pending, accounts: Object.keys(store.accounts), failUntil, verifyCode: vcode || null, verifyTries: vTries }),
+    navigate: (f) => { navigate = f; },
+    openAuth, openPolicy,
+    reset: () => { localStorage.removeItem(KEY); store = load(); current = null; pending = null; verifyAcct = null; vcode = ''; failCount = 0; failUntil = 0; closeAll(); setView('in'); render(); },
+    setPolicy: (k, v) => { if (store.accounts[k]) { store.accounts[k].policyV = v; save(); } },
+  };
 })();
 </script>
 </body>
